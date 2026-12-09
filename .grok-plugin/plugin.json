@@ -9,9 +9,9 @@
     "url": "https://betterstack.com"
   },
   "homepage": "https://betterstack.com",
-  "repository": "https://github.com/BetterStackHQ/cursor-plugin",
+  "repository": "https://github.com/BetterStackHQ/grok-plugin",
   "license": "MIT",
-  "logo": ".cursor-plugin/logo.svg",
+  "logo": ".grok-plugin/logo.svg",
   "keywords": [
     "observability",
     "monitoring",
