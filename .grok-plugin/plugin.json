@@ -1,7 +1,7 @@
 {
   "name": "betterstack",
   "displayName": "Better Stack",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Cloud hosting, observability, error tracking, real user monitoring and incident management.",
   "author": {
     "name": "Better Stack, Inc.",
