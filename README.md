@@ -1,12 +1,32 @@
-# Better Stack plugin for Cursor
+# Better Stack plugin for Grok Build
 
-Connect Cursor to your [Better Stack](https://betterstack.com) Incidents and Telemetry data through the Model Context Protocol (MCP). Your agent can investigate incidents, check who is on call, manage uptime monitors, query logs, metrics, traces, errors and real user monitoring (RUM), and build dashboards, all in natural language.
+Connect [Grok Build](https://grok.com/product/build) to [Better Stack](https://betterstack.com): cloud hosting, observability, error tracking, real user monitoring and incident management. Ask your agent to create servers and databases, query logs, metrics and traces, fix errors, investigate incidents, or build dashboards.
 
 ## Install
 
-[**Add Better Stack to Cursor**](https://cursor.com/en/install-mcp?name=betterstack&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vbWNwLmJldHRlcnN0YWNrLmNvbSJ9)
+### Terminal
 
-Or add it manually to your Cursor `mcp.json`:
+```bash
+grok plugin install BetterStackHQ/grok-plugin --trust
+```
+
+This installs the Better Stack MCP server and the [skills](#skills). Then start `grok`, run `/mcps`, select `betterstack` and press `i` to sign in with your Better Stack account in the browser.
+
+To add only the MCP server, without the skills:
+
+```bash
+grok mcp add --transport http betterstack https://mcp.betterstack.com
+```
+
+Not connected yet? Ask your agent: *"Set up Better Stack."* With the plugin's **connect-betterstack** skill, your agent checks the connection and suggests what to set up next.
+
+### Desktop app
+
+This adds the Better Stack MCP server. The [skills](#skills) come with the plugin you install in the terminal.
+
+[**Add Better Stack to Grok Build**](https://cursor.com/en/install-mcp?name=betterstack&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vbWNwLmJldHRlcnN0YWNrLmNvbSJ9)
+
+Or add the MCP server to `~/.cursor/mcp.json` yourself:
 
 ```json
 {
@@ -19,43 +39,48 @@ Or add it manually to your Cursor `mcp.json`:
 }
 ```
 
-The first tool call opens a browser for OAuth sign-in. No token configuration needed. Start a new chat after signing in so the tools load.
-
-The link and the manual config add the MCP server only. The skills come with the plugin from the Cursor Marketplace.
-
-### Not connected yet?
-
-The plugin's **connect-betterstack** skill checks whether the Better Stack tools are connected. When a Better Stack request comes in and they aren't, the agent tells you how to connect instead of failing quietly. You can also ask it directly: *"Set up Better Stack."* Once connected, it looks at your account and suggests what to set up next, such as Claude investigating every new incident or fixing your errors on a schedule.
+Sign in with your Better Stack account when Grok Build asks, then start a new chat so the tools load.
 
 ## What you can do
 
 Try asking your agent things like:
 
-- *"Show me all monitors that are currently down."*
-- *"What's the availability of my website this month?"*
+- *"Create a PostgreSQL database in eu-central-1a for my staging app."*
+- *"Which of my servers are stopped?"*
+- *"Find HTTP 500 errors in the last hour."*
+- *"Create a dashboard showing error rates for my API service."*
 - *"What incidents occurred yesterday?"*
 - *"Who's on-call right now?"*
+- *"Show me all monitors that are currently down."*
 - *"Acknowledge incident #1234 and add a comment about the fix."*
-- *"Build an explore query to find HTTP 500 errors in the last hour."*
-- *"Create a dashboard showing error rates for my API service."*
 
 ## Tools
 
-The plugin exposes the full Better Stack MCP toolset:
+- **Cloud**: servers, Kubernetes clusters, databases, load balancers, networks and firewalls.
+- **Observability**: logs, metrics, traces, dashboards, charts and alerts.
+- **Error tracking**: errors, releases and applications.
+- **Real user monitoring**: sessions, users and web events.
+- **Incident management**: incidents, on-call schedules, escalation policies, monitors, heartbeats and status pages.
+- **Documentation**: search the Better Stack docs.
 
-- **Incidents** (formerly Uptime): incidents, on-call schedules and escalation, uptime monitors, heartbeats, status pages.
-- **Telemetry**: dashboards, charts, alerts, log/metric/error queries, sources and applications.
-- **Documentation**: search Better Stack docs from within Cursor.
-
-The complete tool reference and example prompts live in the [Better Stack MCP integration docs](https://betterstack.com/docs/getting-started/integrations/mcp/).
+See [all Better Stack MCP tools](https://betterstack.com/docs/mcp/tools/), or the [MCP docs](https://betterstack.com/docs/getting-started/integrations/mcp/) for more example prompts.
 
 ## Skills
 
-The plugin comes with skills that teach your agent how to work with Better Stack. It loads each one when the task calls for it.
+The plugin comes with skills that teach your agent how to work with Better Stack. Your agent loads each one when the task calls for it.
+
+**Set up**
+
+- **setup-cloud**: from nothing to a running server with its metrics in Better Stack.
+- **setup-observability**: send logs, metrics and traces from your apps, hosts or clusters.
+- **setup-errors**: send exceptions from your app.
+- **setup-rum**: track page views, web vitals and sessions on your website.
+- **setup-incidents**: monitor your sites and alert the right people.
+- **connect-betterstack**: connect the MCP server and check that it works.
 
 **Investigate**
 
-- **investigate-incident**: investigates an incident or alert end to end. It finds the incident, checks who is on call, pulls the errors, logs, traces, metrics and releases around the start time, and posts a short situation report. It stays read-only unless asked to act.
+- **investigate-incident**: investigate an incident or alert end to end: find it, check who is on call, pull the errors, logs, traces, metrics and releases around the start time, and get a short situation report in the chat.
 - **health-check**: a quick health assessment of a server or service (CPU, memory, disk, network, log levels, dependencies) with charts.
 
 **Query**
@@ -73,10 +98,17 @@ The plugin comes with skills that teach your agent how to work with Better Stack
 **Migrate**
 
 - **grafana-import**: recreate Grafana dashboards in Better Stack.
+- **migrate-terraform**: move from the `better-uptime` and `logtail` Terraform providers to the `betterstack` provider.
 
 ## Authentication
 
-OAuth is the recommended flow and works out of the box with Cursor. If you prefer an API token, you can pass it via the `Authorization` header instead. See [API authentication](https://betterstack.com/docs/uptime/api/getting-started-with-uptime-api/):
+You sign in with OAuth in the browser, with no token to configure. To use a [global API token](https://betterstack.com/settings/global-api-tokens) instead, pass it in the `Authorization` header. Replace `$TOKEN` with your token:
+
+```bash
+grok mcp add --transport http betterstack https://mcp.betterstack.com --header "Authorization: Bearer $TOKEN"
+```
+
+In the desktop app, add it to `~/.cursor/mcp.json`:
 
 ```json
 {
@@ -96,8 +128,16 @@ OAuth is the recommended flow and works out of the box with Cursor. If you prefe
 
 Restrict which tools the agent can use with one of these headers:
 
-- `X-MCP-Tools-Only`: allowlist (only the listed tools are available)
-- `X-MCP-Tools-Except`: blocklist (all tools except the listed ones)
+- `X-MCP-Tools-Only`: only the listed tools
+- `X-MCP-Tools-Except`: all tools except the listed ones
+
+The `documentation` and file upload tools are always available.
+
+```bash
+grok mcp add --transport http betterstack https://mcp.betterstack.com --header "X-MCP-Tools-Only: monitors,monitor,incidents,incident"
+```
+
+In the desktop app, add the header to `~/.cursor/mcp.json`:
 
 ```json
 {
@@ -113,13 +153,10 @@ Restrict which tools the agent can use with one of these headers:
 }
 ```
 
-Useful for giving your agent read-only access, scoping it to a workflow, or trimming the initial context size.
-
 ## Links
 
 - [Better Stack](https://betterstack.com)
 - [MCP integration docs](https://betterstack.com/docs/getting-started/integrations/mcp/)
-- [Better Stack on Cursor](https://cursor.com/marketplace) (after listing approval)
 
 ## Maintainers
 
