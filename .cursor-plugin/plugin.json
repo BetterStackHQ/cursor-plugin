@@ -11,7 +11,7 @@
   "homepage": "https://betterstack.com",
   "repository": "https://github.com/BetterStackHQ/grok-plugin",
   "license": "MIT",
-  "logo": ".grok-plugin/logo.svg",
+  "logo": ".cursor-plugin/logo.svg",
   "keywords": [
     "observability",
     "monitoring",
